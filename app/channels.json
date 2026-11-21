@@ -1,0 +1,178 @@
+{
+  "_info": "Senderliste für den Online-Fernseher. Anleitung: docs/SENDERLISTE.md. Nach dem Speichern auf GitHub ist die Änderung spätestens beim nächsten Einschalten des Fernsehers da.",
+  "version": "2026-11-21",
+  "title": "Standard-Senderliste",
+  "settings": {
+    "playerMode": "auto",
+    "infoBarSeconds": 6
+  },
+  "channels": [
+    {
+      "number": 1, "id": "daserste", "name": "Das Erste", "short": "Das Erste", "color": "#003a7d",
+      "epg": ["DasErste.de"],
+      "streams": [
+        "https://daserste-live.ard-mcdn.de/daserste/live/hls/de/master.m3u8",
+        "https://daserste-live.ard-mcdn.de/daserste/live/hls/int/master.m3u8"
+      ]
+    },
+    {
+      "number": 2, "id": "zdf", "name": "ZDF", "short": "ZDF", "color": "#e8710a",
+      "epg": ["ZDF.de"],
+      "streams": ["https://zdf-hls-15.akamaized.net/hls/live/2016498/de/high/master.m3u8"]
+    },
+    {
+      "number": 3, "id": "wdr", "name": "WDR Fernsehen", "short": "WDR", "color": "#00345f",
+      "epg": ["WDRFernsehen.de"],
+      "streams": [
+        "https://wdr-live.ard-mcdn.de/wdr/live/hls/de/master.m3u8",
+        "https://wdrlokalzeit.akamaized.net/hls/live/2023550-b/wdrlz_koeln/master.m3u8"
+      ]
+    },
+    {
+      "number": 4, "id": "arte", "name": "arte", "short": "arte", "color": "#f04e23",
+      "epg": ["arte.de"],
+      "streams": ["https://artesimulcast.akamaized.net/hls/live/2030993/artelive_de/index.m3u8"]
+    },
+    {
+      "number": 5, "id": "3sat", "name": "3sat", "short": "3sat", "color": "#b5121b",
+      "epg": ["3sat.de"],
+      "streams": ["https://zdf-hls-18.akamaized.net/hls/live/2016501/dach/high/master.m3u8"]
+    },
+    {
+      "number": 6, "id": "phoenix", "name": "phoenix", "short": "phoenix", "color": "#008fd5",
+      "epg": ["phoenix.de"],
+      "streams": ["https://zdf-hls-19.akamaized.net/hls/live/2016502/de/high/master.m3u8"]
+    },
+    {
+      "number": 7, "id": "zdfneo", "name": "ZDFneo", "short": "ZDFneo", "color": "#d9531e",
+      "epg": ["ZDFneo.de"],
+      "streams": ["https://zdf-hls-16.akamaized.net/hls/live/2016499/de/high/master.m3u8"]
+    },
+    {
+      "number": 8, "id": "zdfinfo", "name": "ZDFinfo", "short": "ZDFinfo", "color": "#3b78b5",
+      "epg": ["ZDFinfo.de"],
+      "streams": ["https://zdf-hls-17.akamaized.net/hls/live/2016500/de/high/master.m3u8"]
+    },
+    {
+      "number": 9, "id": "tagesschau24", "name": "tagesschau24", "short": "ts24", "color": "#0b3d78",
+      "epg": ["tagesschau24.de"],
+      "streams": ["https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8"]
+    },
+    {
+      "number": 10, "id": "ardalpha", "name": "ARD alpha", "short": "alpha", "color": "#3f8f3a",
+      "epg": ["ARDalpha.de"],
+      "streams": ["https://mcdn.br.de/br/fs/ard_alpha/hls/de/master.m3u8"]
+    },
+    {
+      "number": 11, "id": "kika", "name": "KiKA", "short": "KiKA", "color": "#6cae2c",
+      "epg": ["KiKA.de"],
+      "streams": [
+        "https://kikageohls.akamaized.net/hls/live/2022693/livetvkika_de/master.m3u8",
+        "https://kikahls.akamaized.net/hls/live/2022690/livetvkika_ww/master.m3u8"
+      ]
+    },
+    {
+      "number": 12, "id": "br-sued", "name": "BR Fernsehen Süd", "short": "BR", "color": "#0a5ba8",
+      "epg": ["BRFernsehenSued.de"],
+      "streams": ["https://mcdn.br.de/br/fs/bfs_sued/hls/de/master.m3u8"]
+    },
+    {
+      "number": 13, "id": "br-nord", "name": "BR Fernsehen Nord", "short": "BR Nord", "color": "#0a5ba8",
+      "epg": ["BRFernsehenNord.de"],
+      "streams": ["https://mcdn.br.de/br/fs/bfs_nord/hls/de/master.m3u8"]
+    },
+    {
+      "number": 14, "id": "hr", "name": "hr-fernsehen", "short": "hr", "color": "#005ca8",
+      "epg": ["hrfernsehen.de"],
+      "streams": ["https://hrhls.akamaized.net/hls/live/2024525/hrhls/index.m3u8"]
+    },
+    {
+      "number": 15, "id": "mdr-sachsen", "name": "MDR Sachsen", "short": "MDR", "color": "#0e2a5a",
+      "epg": ["MDRSachsen.de"],
+      "streams": ["https://mdrtvsnhls.akamaized.net/hls/live/2016928/mdrtvsn/index.m3u8"]
+    },
+    {
+      "number": 16, "id": "mdr-sachsen-anhalt", "name": "MDR Sachsen-Anhalt", "short": "MDR S-A", "color": "#0e2a5a",
+      "epg": ["MDRSachsenAnhalt.de"],
+      "streams": ["https://mdrtvsahls.akamaized.net/hls/live/2016879/mdrtvsa/index.m3u8"]
+    },
+    {
+      "number": 17, "id": "mdr-thueringen", "name": "MDR Thüringen", "short": "MDR TH", "color": "#0e2a5a",
+      "epg": ["MDRThueringen.de"],
+      "streams": ["https://mdrtvthhls.akamaized.net/hls/live/2016880/mdrtvth/index.m3u8"]
+    },
+    {
+      "number": 18, "id": "ndr-niedersachsen", "name": "NDR Niedersachsen", "short": "NDR", "color": "#0b3c8c",
+      "epg": ["NDRNiedersachsen.de"],
+      "streams": [
+        "https://mcdn.ndr.de/ndr/hls/ndr_fs/ndr_nds/master.m3u8",
+        "https://ndrint.akamaized.net/hls/live/2020766/ndr_int/index.m3u8"
+      ]
+    },
+    {
+      "number": 19, "id": "ndr-hamburg", "name": "NDR Hamburg", "short": "NDR HH", "color": "#0b3c8c",
+      "epg": ["NDRHamburg.de"],
+      "streams": ["https://mcdn.ndr.de/ndr/hls/ndr_fs/ndr_hh/master.m3u8"]
+    },
+    {
+      "number": 20, "id": "ndr-sh", "name": "NDR Schleswig-Holstein", "short": "NDR SH", "color": "#0b3c8c",
+      "epg": ["NDRSchleswigHolstein.de"],
+      "streams": ["https://mcdn.ndr.de/ndr/hls/ndr_fs/ndr_sh/master.m3u8"]
+    },
+    {
+      "number": 21, "id": "ndr-mv", "name": "NDR Mecklenburg-Vorpommern", "short": "NDR MV", "color": "#0b3c8c",
+      "epg": ["NDRMecklenburgVorpommern.de"],
+      "streams": ["https://mcdn.ndr.de/ndr/hls/ndr_fs/ndr_mv/master.m3u8"]
+    },
+    {
+      "number": 22, "id": "radiobremen", "name": "Radio Bremen TV", "short": "RB", "color": "#c8102e",
+      "epg": ["RadioBremenTV.de"],
+      "streams": ["https://rbhlslive.akamaized.net/hls/live/2020435/rbfs/master.m3u8"]
+    },
+    {
+      "number": 23, "id": "rbb-berlin", "name": "rbb Berlin", "short": "rbb", "color": "#d6001c",
+      "epg": ["rbbBerlin.de"],
+      "streams": ["https://rbb-hls-berlin.akamaized.net/hls/live/2017824/rbb_berlin/index.m3u8"]
+    },
+    {
+      "number": 24, "id": "rbb-brandenburg", "name": "rbb Brandenburg", "short": "rbb BB", "color": "#d6001c",
+      "epg": ["rbbBrandenburg.de"],
+      "streams": ["https://rbb-hls-brandenburg.akamaized.net/hls/live/2017825/rbb_brandenburg/master.m3u8"]
+    },
+    {
+      "number": 25, "id": "sr", "name": "SR Fernsehen", "short": "SR", "color": "#00468c",
+      "epg": ["SRFernsehen.de"],
+      "streams": ["https://srfs.akamaized.net/hls/live/689649/srfsgeo/index.m3u8"]
+    },
+    {
+      "number": 26, "id": "swr-bw", "name": "SWR Baden-Württemberg", "short": "SWR BW", "color": "#002f6c",
+      "epg": ["SWRBadenWuerttemberg.de"],
+      "streams": ["https://swrbwd-hls.akamaized.net/hls/live/2018672/swrbwd/master.m3u8"]
+    },
+    {
+      "number": 27, "id": "swr-rp", "name": "SWR Rheinland-Pfalz", "short": "SWR RP", "color": "#002f6c",
+      "epg": ["SWRRheinlandPfalz.de"],
+      "streams": ["https://swrrpd-hls.akamaized.net/hls/live/2018676/swrrpd/master.m3u8"]
+    },
+    {
+      "number": 30, "id": "qvc", "name": "QVC", "short": "QVC", "color": "#9e1b32",
+      "epg": ["QVC.de"],
+      "streams": ["https://qvcde-live.akamaized.net/hls/live/2097104/qvc/master.m3u8"]
+    },
+    {
+      "number": 31, "id": "qvc-zwei", "name": "QVC Zwei", "short": "QVC 2", "color": "#9e1b32",
+      "epg": ["QVCZwei.de"],
+      "streams": ["https://qvcde-live.akamaized.net/hls/live/2097104/qps/master.m3u8"]
+    },
+    {
+      "number": 32, "id": "hse", "name": "HSE", "short": "HSE", "color": "#d7141a",
+      "epg": ["HSE.de"],
+      "streams": ["https://hse24.akamaized.net/hls/live/2006663/hse24/playlist.m3u8"]
+    },
+    {
+      "number": 33, "id": "bibeltv", "name": "Bibel TV", "short": "Bibel TV", "color": "#0b5a8f",
+      "epg": ["BibelTV.de"],
+      "streams": ["https://bibint01.iptv-playoutcenter.de/bibint01/bibint01.stream_all/playlist.m3u8"]
+    }
+  ]
+}

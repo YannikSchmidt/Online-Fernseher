@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0b1a33"/>
+  <line x1="196" y1="70" x2="256" y2="138" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/>
+  <line x1="316" y1="70" x2="256" y2="138" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/>
+  <rect x="76" y="138" width="360" height="252" rx="36" fill="#ffffff"/>
+  <rect x="104" y="166" width="304" height="196" rx="18" fill="#ffd200"/>
+  <text x="256" y="300" font-family="Arial, Helvetica, sans-serif" font-size="128" font-weight="bold" fill="#0b1a33" text-anchor="middle">TV</text>
+  <rect x="176" y="410" width="160" height="26" rx="13" fill="#ffffff"/>
+</svg>

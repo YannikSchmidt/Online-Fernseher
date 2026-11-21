@@ -1,0 +1,7 @@
+node_modules/
+build/
+.epg-grabber/
+test-results/
+screenshots/
+*.log
+.DS_Store

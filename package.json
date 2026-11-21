@@ -1,0 +1,22 @@
+{
+  "name": "online-fernseher",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fernseh-App für Hisense (VIDAA) und andere Smart-TVs: alle frei empfangbaren Live-Sender in einer App, bedienbar wie Satellitenfernsehen.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 tests/",
+    "test:unit": "node --test tests/unit.test.js tests/es5.test.js",
+    "validate": "node tools/validate-channels.js app/channels.json",
+    "check-streams": "node tools/check-streams.js app/channels.json",
+    "epg": "node tools/build-epg.js --input build/guide.xml --output app/epg/epg.json --channels app/channels.json",
+    "icons": "node tools/icon/render-icons.js",
+    "start": "npx --yes serve@14.2.4 app -l 8080"
+  },
+  "devDependencies": {
+    "acorn": "8.14.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

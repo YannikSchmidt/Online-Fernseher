@@ -1,0 +1,99 @@
+# Veröffentlicht die Fernseh-App auf GitHub Pages und erneuert alle 6 Stunden
+# die Programmzeitschrift (EPG). Der Fernseher lädt beides von dort.
+#
+# Einmalig nötig: Repository → Settings → Pages → "Source: GitHub Actions".
+name: Fernseher veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Senderliste prüfen
+        run: node tools/validate-channels.js app/channels.json
+
+      - name: Kurztests
+        run: |
+          npm ci --no-audit --no-fund
+          npm run test:unit
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: EPG-Grabber (iptv-org/epg) installieren
+        id: grabber
+        continue-on-error: true
+        run: |
+          git clone --depth 1 -b master https://github.com/iptv-org/epg.git .epg-grabber
+          cd .epg-grabber
+          npm install --no-audit --no-fund
+
+      - name: Programmdaten abrufen
+        if: steps.grabber.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          mkdir -p build
+          cd .epg-grabber
+          npm run grab --- --channels=../tools/epg/channels.xml --output=../build/guide.xml --days=2 --maxConnections=2
+
+      - name: Programmzeitschrift erzeugen
+        run: |
+          INPUT=""
+          if [ -s build/guide.xml ]; then INPUT="--input build/guide.xml"; fi
+          node tools/build-epg.js $INPUT \
+            --output app/epg/epg.json \
+            --channels app/channels.json \
+            --hours 48 \
+            --fallback "${{ steps.pages.outputs.base_url }}/epg/epg.json" \
+            || echo "::warning::Keine Programmdaten – die App läuft trotzdem, nur ohne Programmanzeige."
+
+      - name: Stream-Adressen prüfen (nur zur Info)
+        continue-on-error: true
+        run: node tools/check-streams.js app/channels.json --origin "${{ steps.pages.outputs.origin }}"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app
+
+      # GitHub schaltet zeitgesteuerte Abläufe nach 60 Tagen ohne Änderungen im
+      # Repository ab. Das erneute Aktivieren hält den Ablauf am Leben (best effort).
+      - name: Zeitplan aktiv halten
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/deploy.yml/enable"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

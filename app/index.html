@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#000000">
+  <title>Online-Fernseher</title>
+  <link rel="icon" type="image/png" href="icons/icon-256.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <video id="video" autoplay playsinline webkit-playsinline preload="auto"></video>
+
+  <!-- Radio: statt Bild ein ruhiger Hintergrund mit Sendername -->
+  <div id="radio" class="radio hidden">
+    <div id="radio-badge" class="badge badge-large"></div>
+    <div id="radio-name" class="radio-name"></div>
+    <div id="radio-now" class="radio-now"></div>
+  </div>
+
+  <!-- Lade- und Störungshinweise -->
+  <div id="status" class="status hidden">
+    <div id="status-spinner" class="spinner"></div>
+    <div id="status-title" class="status-title"></div>
+    <div id="status-text" class="status-text"></div>
+  </div>
+
+  <!-- Direktwahl -->
+  <div id="number" class="number hidden"></div>
+
+  <!-- Ton ist aus, weil der Browser erst einen Tastendruck verlangt -->
+  <div id="soundhint" class="soundhint hidden">🔇 Für den Ton bitte einmal <b>OK</b> drücken</div>
+
+  <!-- Kurze Hinweise -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Infoleiste -->
+  <div id="infobar" class="infobar hidden">
+    <div class="ib-left">
+      <div id="ib-number" class="ib-number"></div>
+      <div id="ib-badge" class="badge"></div>
+    </div>
+    <div class="ib-main">
+      <div id="ib-name" class="ib-name"></div>
+      <div class="ib-now"><span id="ib-now-time" class="ib-now-time"></span><span id="ib-now-title" class="ib-now-title"></span></div>
+      <div id="ib-progress" class="progress"><div id="ib-progress-fill" class="progress-fill"></div></div>
+      <div id="ib-next" class="ib-next"></div>
+    </div>
+    <div class="ib-right">
+      <div id="ib-clock" class="ib-clock"></div>
+      <div id="ib-remaining" class="ib-remaining"></div>
+      <div id="ib-flags" class="ib-flags"></div>
+    </div>
+  </div>
+
+  <!-- Senderliste mit Programmvorschau -->
+  <div id="list" class="list hidden">
+    <div class="list-panel">
+      <div class="list-header"><span class="list-title">Senderliste</span><span id="list-clock" class="list-clock"></span></div>
+      <div id="list-scroll" class="list-scroll"><div id="list-rows" class="list-rows"></div></div>
+      <div class="list-footer"><b>▲ ▼</b> Sender wählen &nbsp;·&nbsp; <b>OK</b> ansehen &nbsp;·&nbsp; <b>ZURÜCK</b> schließen</div>
+    </div>
+    <div class="detail-panel">
+      <div id="detail-name" class="detail-name"></div>
+      <div id="detail-now" class="detail-now"></div>
+      <div id="detail-upcoming" class="detail-upcoming"></div>
+    </div>
+  </div>
+
+  <!-- Hilfe (rote Taste) -->
+  <div id="help" class="help hidden">
+    <div class="help-title">So bedienen Sie den Fernseher</div>
+    <div class="help-grid">
+      <div class="help-row"><span class="key">▲ ▼</span><span class="help-text">Sender wechseln (auch mit <b>P+ / P−</b>)</span></div>
+      <div class="help-row"><span class="key">0 – 9</span><span class="help-text">Sender direkt wählen, z.&nbsp;B. <b>1</b> für Das Erste, <b>2</b> für ZDF</span></div>
+      <div class="help-row"><span class="key">OK</span><span class="help-text">Senderliste mit Programm öffnen</span></div>
+      <div class="help-row"><span class="key">◀ ▶</span><span class="help-text">Anzeigen, was gerade läuft und was danach kommt</span></div>
+      <div class="help-row"><span class="key">ZURÜCK</span><span class="help-text">Zum vorherigen Sender</span></div>
+      <div class="help-row"><span class="key key-yellow">GELB</span><span class="help-text">Untertitel ein / aus</span></div>
+      <div class="help-row"><span class="key key-red">ROT</span><span class="help-text">Diese Hilfe öffnen / schließen</span></div>
+      <div class="help-row"><span class="key">VOL</span><span class="help-text">Lautstärke wie gewohnt mit der Fernbedienung</span></div>
+    </div>
+    <div class="help-close">Zum Schließen <b>ROT</b> oder <b>ZURÜCK</b> drücken</div>
+    <div id="help-diag" class="help-diag"></div>
+  </div>
+
+  <script src="vendor/hls.min.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/keys.js"></script>
+  <script src="js/channels.js"></script>
+  <script src="js/epg.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

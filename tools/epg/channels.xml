@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Senderzuordnung für den EPG-Grabber von iptv-org (https://github.com/iptv-org/epg).
+  site_id = Sendernummer bei MagentaTV, xmltv_id = Kennung, die in app/channels.json unter "epg" steht.
+  Neuen Sender ergänzen: passende Zeile aus
+  https://github.com/iptv-org/epg/blob/master/sites/web.magentatv.de/web.magentatv.de.channels.xml
+  kopieren und eine eigene xmltv_id vergeben.
+-->
+<channels>
+  <channel site="web.magentatv.de" site_id="373" lang="de" xmltv_id="DasErste.de">Das Erste</channel>
+  <channel site="web.magentatv.de" site_id="408" lang="de" xmltv_id="ZDF.de">ZDF</channel>
+  <channel site="web.magentatv.de" site_id="397" lang="de" xmltv_id="WDRFernsehen.de">WDR Fernsehen</channel>
+  <channel site="web.magentatv.de" site_id="394" lang="de" xmltv_id="arte.de">arte</channel>
+  <channel site="web.magentatv.de" site_id="392" lang="de" xmltv_id="3sat.de">3sat</channel>
+  <channel site="web.magentatv.de" site_id="371" lang="de" xmltv_id="phoenix.de">phoenix</channel>
+  <channel site="web.magentatv.de" site_id="391" lang="de" xmltv_id="ZDFneo.de">ZDFneo</channel>
+  <channel site="web.magentatv.de" site_id="378" lang="de" xmltv_id="ZDFinfo.de">ZDFinfo</channel>
+  <channel site="web.magentatv.de" site_id="400" lang="de" xmltv_id="tagesschau24.de">tagesschau24</channel>
+  <channel site="web.magentatv.de" site_id="479" lang="de" xmltv_id="ARDalpha.de">ARD alpha</channel>
+  <channel site="web.magentatv.de" site_id="387" lang="de" xmltv_id="KiKA.de">KiKA</channel>
+  <channel site="web.magentatv.de" site_id="402" lang="de" xmltv_id="ONE.de">ONE</channel>
+  <channel site="web.magentatv.de" site_id="407" lang="de" xmltv_id="BRFernsehenSued.de">BR Fernsehen Süd</channel>
+  <channel site="web.magentatv.de" site_id="175" lang="de" xmltv_id="BRFernsehenNord.de">BR Fernsehen Nord</channel>
+  <channel site="web.magentatv.de" site_id="386" lang="de" xmltv_id="hrfernsehen.de">hr-fernsehen</channel>
+  <channel site="web.magentatv.de" site_id="370" lang="de" xmltv_id="MDRSachsen.de">MDR Sachsen</channel>
+  <channel site="web.magentatv.de" site_id="147" lang="de" xmltv_id="MDRSachsenAnhalt.de">MDR Sachsen-Anhalt</channel>
+  <channel site="web.magentatv.de" site_id="252" lang="de" xmltv_id="MDRThueringen.de">MDR Thüringen</channel>
+  <channel site="web.magentatv.de" site_id="377" lang="de" xmltv_id="NDRNiedersachsen.de">NDR Niedersachsen</channel>
+  <channel site="web.magentatv.de" site_id="150" lang="de" xmltv_id="NDRHamburg.de">NDR Hamburg</channel>
+  <channel site="web.magentatv.de" site_id="151" lang="de" xmltv_id="NDRSchleswigHolstein.de">NDR Schleswig-Holstein</channel>
+  <channel site="web.magentatv.de" site_id="240" lang="de" xmltv_id="NDRMecklenburgVorpommern.de">NDR Mecklenburg-Vorpommern</channel>
+  <channel site="web.magentatv.de" site_id="368" lang="de" xmltv_id="RadioBremenTV.de">Radio Bremen TV</channel>
+  <channel site="web.magentatv.de" site_id="384" lang="de" xmltv_id="rbbBerlin.de">rbb Berlin</channel>
+  <channel site="web.magentatv.de" site_id="242" lang="de" xmltv_id="rbbBrandenburg.de">rbb Brandenburg</channel>
+  <channel site="web.magentatv.de" site_id="379" lang="de" xmltv_id="SRFernsehen.de">SR Fernsehen</channel>
+  <channel site="web.magentatv.de" site_id="398" lang="de" xmltv_id="SWRBadenWuerttemberg.de">SWR Baden-Württemberg</channel>
+  <channel site="web.magentatv.de" site_id="393" lang="de" xmltv_id="SWRRheinlandPfalz.de">SWR Rheinland-Pfalz</channel>
+  <channel site="web.magentatv.de" site_id="446" lang="de" xmltv_id="QVC.de">QVC</channel>
+  <channel site="web.magentatv.de" site_id="6686" lang="de" xmltv_id="QVCZwei.de">QVC Zwei</channel>
+  <channel site="web.magentatv.de" site_id="451" lang="de" xmltv_id="HSE.de">HSE</channel>
+  <channel site="web.magentatv.de" site_id="485" lang="de" xmltv_id="BibelTV.de">Bibel TV</channel>
+</channels>
