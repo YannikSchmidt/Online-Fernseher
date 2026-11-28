@@ -17,11 +17,19 @@
   var U = OFS.U;
   var Keys = OFS.Keys;
 
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
+
+  // Neue App-Version erst so lange nach dem Bemerken laden, damit der
+  // Zwischenspeicher von GitHub Pages (10 Minuten) sicher abgelaufen ist.
+  var UPDATE_SETTLE_MS = 15 * 60000;
+  // Nachts neu laden nur, wenn so lange keine Taste gedrückt wurde.
+  var UPDATE_IDLE_MS = 30 * 60000;
 
   var DEFAULTS = {
     channelList: 'channels.json',
     epgUrl: 'epg/epg.json',
+    versionUrl: 'version.json',
+    updateCheckMinutes: 30,
     playerMode: 'auto',          // 'auto' | 'hlsjs' | 'native'
     infoBarSeconds: 6,
     zapDelayMs: 450,             // Wartezeit beim schnellen Durchschalten
@@ -45,6 +53,8 @@
     this.listTimer = null;
     this.listInfo = {};
     this.lastKeyAt = U.now();
+    this.build = '';              // Versionskennung beim Start (aus version.json)
+    this.updateSeenAt = 0;        // wann eine neuere Version bemerkt wurde
     this.epg = new OFS.Epg();
     this.video = document.getElementById('video');
     this.ui = null;
@@ -89,6 +99,65 @@
     setInterval(function () { self.ui.tick(); }, 15000);
     setInterval(function () { self._loadEpg(); }, this.settings.epgRefreshMinutes * 60000);
     setInterval(function () { self._refreshChannels(); }, this.settings.listRefreshMinutes * 60000);
+    this._checkForUpdate();
+    setInterval(function () { self._checkForUpdate(); }, this.settings.updateCheckMinutes * 60000);
+  };
+
+  /* ---------- Neue App-Version (Fernwartung) ---------- */
+
+  App.prototype._versionUrl = function () {
+    return U.cacheBust(U.resolveUrl(this.settings.versionUrl, window.location.href));
+  };
+
+  /**
+   * Prüft, ob auf GitHub eine neue Version der App liegt. Neu geladen wird nur,
+   * wenn es niemand merkt: nachts ohne Tastendruck oder wenn die App gerade aus
+   * dem Hintergrund zurückkommt (siehe _onVisibility).
+   */
+  App.prototype._checkForUpdate = function () {
+    var self = this;
+    U.getJSON(this._versionUrl(), 10000, function (err, data) {
+      var build = !err && data && data.build ? String(data.build) : '';
+      if (!build) { return; }
+      if (!self.build) {
+        self.build = build;
+        return;
+      }
+      if (build !== self.build && !self.updateSeenAt) {
+        self.updateSeenAt = U.now();
+        U.log('Neue App-Version bereit:', build);
+      }
+      if (self._updateReady() && self._isQuietTime()) {
+        // version.json kam gerade an, das Internet ist also da.
+        U.log('Lade neue App-Version (nachts)');
+        window.location.reload();
+      }
+    });
+  };
+
+  App.prototype._updateReady = function () {
+    return !!this.updateSeenAt && U.now() - this.updateSeenAt > UPDATE_SETTLE_MS;
+  };
+
+  /** Zwischen 3 und 5 Uhr und seit einer halben Stunde keine Taste gedrückt. */
+  App.prototype._isQuietTime = function () {
+    var h = new Date().getHours();
+    return h >= 3 && h < 5 && U.now() - this.lastKeyAt > UPDATE_IDLE_MS;
+  };
+
+  /**
+   * Lädt die App neu, aber nur, wenn GitHub gerade erreichbar ist. Sonst stünde
+   * statt des Fernsehbilds eine Fehlerseite des Browsers da.
+   */
+  App.prototype._reloadIfReachable = function (otherwise) {
+    U.getText(this._versionUrl(), 8000, function (err) {
+      if (err) {
+        otherwise();
+        return;
+      }
+      U.log('Lade neue App-Version');
+      window.location.reload();
+    });
   };
 
   /** Schriftgröße an die Bildschirmhöhe anpassen (720p und 1080p sehen gleich aus). */
@@ -199,6 +268,9 @@
     this._cancelZap();
     if (this.current === ch && this.player.state !== 'idle') {
       this.ui.showInfoBar(ch, { flags: this._flags() });
+      // Gestörten Sender erneut gewählt: sofort neu versuchen statt auf die nächste Wiederholung zu warten.
+      var st = this.player.state;
+      if (st === 'failed' || st === 'retrying' || st === 'offline') { this.player.retryNow(); }
       return;
     }
     if (this.current) { this.previous = this.current; }
@@ -314,7 +386,8 @@
     var d = this.player.diagnostics();
     var epgAge = this.epg.generated ? U.fmtDate(this.epg.generated) + ' ' + U.fmtTime(this.epg.generated) : 'nicht geladen';
     var lines = [
-      'Version ' + VERSION + ' · Senderliste: ' + this.channels.length + ' Sender, Stand ' +
+      'Version ' + VERSION + (this.build ? ' (' + this.build + ')' : '') +
+        (this.updateSeenAt ? ' · neue Version wartet' : '') + ' · Senderliste: ' + this.channels.length + ' Sender, Stand ' +
         (this.listInfo.version || '?') + (this.listInfo.source === 'cache' ? ' (zwischengespeichert)' : '') +
         ' · Programmdaten vom ' + epgAge,
       'Sender: ' + (this.current ? this.current.number + ' ' + this.current.name : '–') +
@@ -455,9 +528,18 @@
       U.log('App im Hintergrund – Wiedergabe angehalten');
       this.player.stop();
     } else if (this.current) {
-      U.log('App wieder sichtbar – Sender neu laden');
-      this.player.play(this.current);
-      this.ui.showInfoBar(this.current, { flags: this._flags() });
+      var self = this;
+      var resume = function () {
+        U.log('App wieder sichtbar – Sender neu laden');
+        self.player.play(self.current);
+        self.ui.showInfoBar(self.current, { flags: self._flags() });
+      };
+      if (this._updateReady()) {
+        // Die Wiedergabe startet ohnehin neu: guter Moment für die neue Version.
+        this._reloadIfReachable(resume);
+      } else {
+        resume();
+      }
     }
   };
 

@@ -61,6 +61,7 @@ So können mehrere Haushalte eigene Listen bekommen, z. B. `…/Online-Fernseher
 
 - **Rote Taste** auf der Fernbedienung zeigt unten eine Diagnosezeile: Version, Stand der Senderliste und Programmdaten, Zustand, verwendeter Player, letzte Störung, Internet. Am Telefon vorlesen lassen genügt meist.
 - **Grüne Taste auf der Hilfe-Seite** lädt die App komplett neu.
+- **Neuer App-Code kommt von selbst an.** Beim Veröffentlichen schreibt GitHub eine Versionskennung (`version.json`). Der Fernseher prüft sie alle 30 Minuten und lädt eine neue Version unbemerkt nach: nachts zwischen 3 und 5 Uhr (wenn seit einer halben Stunde keine Taste gedrückt wurde) oder wenn die App aus dem Hintergrund zurückkommt. Nur wenn GitHub gerade erreichbar ist, damit nie eine Fehlerseite stehen bleibt. Die Diagnosezeile zeigt die Kennung, z. B. `Version 1.1.0 (3f2a9c1)`.
 - Bei jedem Lauf von *Fernseher veröffentlichen* prüft GitHub alle Stream-Adressen (Tabelle in der Zusammenfassung des Laufs). `GEO` (HTTP 403) ist dabei normal: GitHub prüft aus dem Ausland. Kritisch ist `FEHLT` (404): Diese Adresse gibt es nicht mehr und sie muss in der Senderliste ersetzt werden.
 - Lokal: `npm run check-streams` (aus Deutschland ausgeführt aussagekräftiger).
 

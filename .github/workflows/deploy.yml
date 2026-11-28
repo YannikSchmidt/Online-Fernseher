@@ -26,9 +26,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
 
@@ -74,6 +74,11 @@ jobs:
       - name: Stream-Adressen prüfen (nur zur Info)
         continue-on-error: true
         run: node tools/check-streams.js app/channels.json --origin "${{ steps.pages.outputs.origin }}"
+
+      # Kennung dieses Stands: Der Fernseher merkt daran, dass es neuen App-Code
+      # gibt, und lädt ihn nachts bzw. beim Zurückkehren in die App.
+      - name: Versionskennung schreiben
+        run: echo "{\"build\":\"${GITHUB_SHA::7}\"}" > app/version.json
 
       - uses: actions/upload-pages-artifact@v3
         with:
