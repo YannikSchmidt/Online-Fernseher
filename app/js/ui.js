@@ -14,6 +14,9 @@
   var U = OFS.U;
   var Epg = OFS.Epg;
 
+  // So lange lädt ein Sender still (schwarzes Bild), bevor "Einen Moment bitte …" erscheint.
+  var LOADING_HINT_MS = 5000;
+
   function $(id) { return document.getElementById(id); }
 
   function UI(opts) {
@@ -181,14 +184,19 @@
     }
 
     var name = channel ? channel.name : '';
+    if (state !== 'loading' && state !== 'retrying') { this.loadingSince = 0; }
     switch (state) {
       case 'loading':
       case 'retrying':
-        // Erst nach kurzer Zeit anzeigen, damit beim normalen Umschalten nichts flackert.
+        // Erst anzeigen, wenn der Sender länger als LOADING_HINT_MS lädt: beim
+        // normalen Umschalten bleibt das Bild einfach schwarz, bis es kommt.
+        // Die Zeit läuft ab dem Umschalten ('loading'); Wiederholungen mit
+        // einer anderen Adresse ('retrying') setzen sie nicht zurück.
+        if (state === 'loading' || !this.loadingSince) { this.loadingSince = U.now(); }
         U.hide(n.status);
         this.statusTimer = setTimeout(function () {
           show('Einen Moment bitte …', name + ' wird geladen', true, false);
-        }, state === 'retrying' ? 300 : 1500);
+        }, Math.max(0, LOADING_HINT_MS - (U.now() - this.loadingSince)));
         break;
       case 'buffering':
         show('', '', true, true);
