@@ -9,7 +9,10 @@
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-  <video id="video" autoplay playsinline webkit-playsinline preload="auto"></video>
+  <!-- Durchsichtiges Vorschaubild: sonst zeigt der Browser beim Umschalten sein
+       graues Play-Symbol, solange noch kein Bild des neuen Senders da ist -->
+  <video id="video" autoplay playsinline webkit-playsinline preload="auto"
+         poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video>
 
   <!-- Radio: statt Bild ein ruhiger Hintergrund mit Sendername -->
   <div id="radio" class="radio hidden">

@@ -34,6 +34,17 @@ html, body {
   object-fit: contain;
 }
 
+/* Kein Play-Symbol und keine Bedienleiste des Browsers über dem Bild
+   (erscheint sonst kurz beim Umschalten, während der neue Sender lädt) */
+#video::-webkit-media-controls,
+#video::-webkit-media-controls-overlay-play-button,
+#video::-webkit-media-controls-start-playback-button,
+#video::-webkit-media-controls-panel,
+#video::-webkit-media-controls-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
 /* Untertitel groß und gut lesbar */
 #video::cue {
   font-size: 1.4rem;
